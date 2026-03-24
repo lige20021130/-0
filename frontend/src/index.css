@@ -1,0 +1,278 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg: #f6f1e8;
+  --bg-muted: rgba(255, 255, 255, 0.66);
+  --paper: #fffdf8;
+  --paper-strong: rgba(255, 253, 248, 0.9);
+  --ink: #1e2b27;
+  --ink-soft: #4d5d57;
+  --line: rgba(34, 52, 45, 0.11);
+  --accent: #0f8a72;
+  --accent-2: #ef7e56;
+  --accent-3: #c9a227;
+  --shadow-soft: 0 18px 60px rgba(30, 43, 39, 0.08);
+  --shadow-strong: 0 24px 80px rgba(30, 43, 39, 0.16);
+  --font-body: "Avenir Next", "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: "Palatino Linotype", "Book Antiqua", "Noto Serif SC", Georgia, serif;
+  font-family: var(--font-body);
+}
+
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(15, 138, 114, 0.18), transparent 30%),
+    radial-gradient(circle at 85% 10%, rgba(239, 126, 86, 0.14), transparent 28%),
+    linear-gradient(180deg, #f9f4eb 0%, #f3ede2 55%, #efe8db 100%);
+}
+
+body {
+  min-height: 100vh;
+  color: var(--ink);
+  background: transparent;
+  font-family: var(--font-body);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  color: #fff;
+  background: rgba(15, 138, 114, 0.8);
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+}
+
+.app-shell::before,
+.app-shell::after {
+  content: "";
+  position: fixed;
+  inset: auto;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 9999px;
+}
+
+.app-shell::before {
+  top: 5rem;
+  right: -5rem;
+  width: 18rem;
+  height: 18rem;
+  background: radial-gradient(circle, rgba(15, 138, 114, 0.18) 0%, rgba(15, 138, 114, 0) 72%);
+}
+
+.app-shell::after {
+  bottom: 2rem;
+  left: -4rem;
+  width: 16rem;
+  height: 16rem;
+  background: radial-gradient(circle, rgba(239, 126, 86, 0.18) 0%, rgba(239, 126, 86, 0) 72%);
+}
+
+.display-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.glass-panel {
+  background: var(--paper-strong);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(16px);
+}
+
+.section-card {
+  border-radius: 1.5rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+
+.section-card-muted {
+  border-radius: 1.25rem;
+  background: var(--bg-muted);
+  border: 1px solid rgba(34, 52, 45, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.section-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(15, 138, 114, 0.22);
+  background: rgba(15, 138, 114, 0.08);
+  padding: 0.45rem 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  border: 1px solid rgba(34, 52, 45, 0.1);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 249, 241, 0.92) 48%, rgba(225, 247, 239, 0.88) 100%);
+  box-shadow: var(--shadow-strong);
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: auto auto -3rem -3rem;
+  width: 14rem;
+  height: 14rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(239, 126, 86, 0.18), transparent 70%);
+}
+
+.page-hero::after {
+  content: "";
+  position: absolute;
+  top: -4rem;
+  right: -2rem;
+  width: 16rem;
+  height: 16rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(15, 138, 114, 0.16), transparent 72%);
+}
+
+.metric-tile {
+  border-radius: 1.4rem;
+  border: 1px solid rgba(34, 52, 45, 0.08);
+  background: rgba(255, 255, 255, 0.68);
+  padding: 1rem 1.1rem;
+  backdrop-filter: blur(8px);
+}
+
+.metric-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(30, 43, 39, 0.56);
+}
+
+.app-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 9999px;
+  padding: 0.8rem 1.15rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.app-button:hover {
+  transform: translateY(-1px);
+}
+
+.app-button-primary {
+  color: white;
+  background: linear-gradient(135deg, var(--accent), #137c67 55%, #0d5d4e 100%);
+  box-shadow: 0 16px 30px rgba(15, 138, 114, 0.18);
+}
+
+.app-button-secondary {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(34, 52, 45, 0.1);
+}
+
+.app-button-warm {
+  color: white;
+  background: linear-gradient(135deg, var(--accent-2), #c35d39 100%);
+  box-shadow: 0 16px 30px rgba(239, 126, 86, 0.18);
+}
+
+.app-input,
+.app-select,
+.app-textarea {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgba(34, 52, 45, 0.12);
+  background: rgba(255, 255, 255, 0.82);
+  padding: 0.9rem 1rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.app-input:focus,
+.app-select:focus,
+.app-textarea:focus {
+  border-color: rgba(15, 138, 114, 0.45);
+  box-shadow: 0 0 0 4px rgba(15, 138, 114, 0.12);
+  background: white;
+}
+
+.app-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  padding: 0.38rem 0.68rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.app-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.app-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: rgba(248, 244, 236, 0.92);
+  padding: 0.9rem 1rem;
+  text-align: left;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(30, 43, 39, 0.62);
+}
+
+.app-table tbody td {
+  border-top: 1px solid rgba(34, 52, 45, 0.08);
+  padding: 1rem;
+  vertical-align: top;
+}
+
+.app-table tbody tr:hover {
+  background: rgba(255, 248, 238, 0.72);
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+  .page-hero {
+    border-radius: 1.5rem;
+  }
+}

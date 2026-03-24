@@ -1,0 +1,61 @@
+# 纳米酶文献提取系统 - 环境依赖
+
+# ===== 核心框架 =====
+crewai>=0.80.0
+crewai-tools>=0.17.0
+
+# ===== PDF 处理 =====
+pymupdf>=1.24.0          # PyMuPDF: PDF文本/图像提取
+pdfplumber>=0.11.0       # 复杂表格提取
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# ===== OCR & 图像处理 =====
+Pillow>=10.0.0
+opencv-python>=4.9.0
+pytesseract>=0.3.10
+
+# ===== LLM 客户端 =====
+openai>=1.40.0
+anthropic>=0.34.0
+zhipuai>=2.1.0           # GLM (智谱AI)
+
+# ===== 数据处理 =====
+pandas>=2.1.0
+numpy>=1.26.0
+pydantic>=2.5.0
+pydantic-settings>=2.2.0  # src.config.settings BaseSettings
+openpyxl>=3.1.2          # Excel 输出
+
+# ===== 工作流（LangGraph 实验/高级管线，与主 Orchestrator 并存）=====
+langgraph>=0.2.0
+langchain-core>=0.3.0
+pint>=0.23               # langgraph_pipeline 单位归一（可选增强）
+
+# ===== 数据库 =====
+elasticsearch>=8.13.0
+neo4j>=5.20.0
+sqlalchemy>=2.0.0
+aiosqlite>=0.20.0
+
+# ===== Web 后端 =====
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+websockets>=12.0
+python-multipart>=0.0.9   # 文件上传
+
+# ===== 向量检索 =====
+chromadb>=0.5.0
+sentence-transformers>=3.0.0
+
+# ===== 科学计算 (动力学曲线拟合) =====
+scipy>=1.13.0
+matplotlib>=3.8.0
+
+# ===== 工具库 =====
+loguru>=0.7.0
+tenacity>=8.3.0           # 重试机制
+httpx>=0.27.0
+aiofiles>=23.2.1
+celery>=5.4.0
+redis>=5.0.0
