@@ -1,48 +1,149 @@
-# 纳米酶文献提取系统（nanozyme-agent）
+# 纳米酶文献结构化抽取系统
 
-基于 FastAPI + 多智能体流水线的 PDF 结构化抽取；前端为 React（Vite）。
+`nanozyme-agent` 是一个面向纳米酶科研论文的结构化抽取系统。它从 PDF 文献中提取材料、活性、动力学、应用等信息，结合文本与图像证据做校验与融合，最后通过 API、前端页面和导出能力提供查询、复核和管理。
+
+## 核心能力
+
+- PDF 文献上传、解析与流程编排
+- 文本抽取、图像分析、证据校验与字段融合
+- SQLite 持久化、结构化导出、人工复核任务
+- 模型切换、系统状态监控、前端可视化操作台
+
+## 技术栈
+
+- 后端：FastAPI、Pydantic、SQLAlchemy、SQLite
+- 抽取与编排：CrewAI、LangGraph（实验路径）、自定义 evidence-first pipeline
+- PDF/OCR：PyMuPDF、pdfplumber、OpenCV、Pillow、pytesseract
+- 前端：React 18、Vite、TypeScript、React Router、React Query、Zustand
+
+## 目录结构
+
+```text
+src/
+  api/          HTTP API、WebSocket、模型管理、导出与审核接口
+  agents/       ingestion / text mining / vision / validator / database agents
+  pipeline/     evidence-first 抽取、召回、字段提取、校验器
+  storage/      canonical 存储、legacy 导出、review task 持久化
+  workflow/     LangGraph 实验工作流
+frontend/
+  src/
+    components/ 通用布局与组件
+    pages/      Dashboard、Upload、Process、Data、Models、Reviews、Skills
+tests/          后端测试
+scripts/        脚本与 smoke 测试
+data/           运行数据目录
+```
 
 ## 快速启动
 
-1. **Python 3.10+**，创建虚拟环境并安装依赖：
+### 1. 后端环境
 
-   ```bash
-   python -m venv venv
-   venv\Scripts\activate
-   pip install -r requirements.txt
-   ```
+```bash
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-2. **配置环境变量**：复制 `.env.example` 为 `.env`（若存在），或新建 `.env`，至少配置 LLM/视觉模型 API Key（见 `src/config/settings.py` 中的变量名）。
+按需配置 `.env`，至少补齐模型相关的 API Key 和运行配置。核心环境变量定义见 `src/config/settings.py`。
 
-3. **启动后端**（项目根目录）：
+### 2. 启动后端
 
-   ```bash
-   python start_server.py
-   ```
+```bash
+python start_server.py
+```
 
-   默认监听 `http://0.0.0.0:8000`，API 文档：`/docs`。
+默认地址：
 
-4. **启动前端**：
+- API: `http://127.0.0.1:8000`
+- 文档: `http://127.0.0.1:8000/docs`
 
-   ```bash
-   cd frontend
-   npm install
-   npm run dev
-   ```
+### 3. 启动前端
 
-   若前端端口不是 `3000`，请在 `.env` 中设置 `CORS_ORIGINS`（例如 `http://localhost:5173`），否则浏览器会拦截跨域请求。
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-## 生产部署要点
+如前端端口不是默认值，请同步配置 `CORS_ORIGINS`。
 
-- **反向代理**：已根据请求的 `Host` / `https` 生成 WebSocket 地址（`ws`/`wss`），部署时无需写死 `localhost`。
-- **CORS**：通过环境变量 `CORS_ORIGINS` 配置（逗号分隔）；生产环境勿使用 `*` 与 `allow_credentials` 同时开启的宽松组合，需按实际前端域名配置。
-- **并发**：`MAX_CONCURRENT_PAPERS` 限制同时抽取流水线数量（见 `src/config/settings.py`）；后台任务在进程内执行，进程重启会丢失任务，如需更高可用请引入任务队列（如 Celery/RQ）。
-- **可选服务**：Neo4j、Elasticsearch、Chroma 等为可选；未启动时依赖代码应降级或跳过（以实际 Agent 实现为准）。
+## 常用验证
 
-## 架构说明
+前端：
 
-详见 **`docs/ARCHITECTURE.md`**。摘要：
+```bash
+cd frontend
+npm test
+npm run build
+```
 
-- **唯一对外主路径**：`Orchestrator`（五段顺序），落库为 **legacy schema**。
-- **向内增强**：设置 `INGESTION_ENRICH_WITH_PARSER=true` 时，在 ingestion 后叠加 **`parse_pdf`** 富化章节与图注（不改变 API 路径）。
-- **LangGraph**：`src/workflow/langgraph_pipeline.py` 为演进/实验；映射到同一套库表字段时使用 **`src.adapters.legacy_schema.pipeline_state_to_legacy_paper_dict`**，默认不挂 HTTP。
+后端示例：
+
+```bash
+python -m pytest -q tests/test_pdf_parser_smoke.py
+```
+
+## GitHub 仓库约定
+
+- 默认分支：`main`
+- 发布标签：`vX.Y.Z`
+- 大体积目录不进入仓库：`ocr/`、`artifacts/`、`.skillhub-kit/`
+
+## 日常更新并上传到 GitHub
+
+每次正常更新，按下面流程即可：
+
+```bash
+git checkout main
+git pull --rebase origin main
+git status
+git add .
+git commit -m "你的变更说明"
+git push origin main
+```
+
+建议：
+
+- 提交前先跑最小必要测试
+- 提交信息尽量写清楚变更意图
+- 不要把本地模型、大文件产物和临时目录重新纳入版本控制
+
+## Release 流程
+
+仓库内已经提供 GitHub Actions 发布流程：`.github/workflows/release.yml`。
+
+它的规则是：
+
+- 当你推送 `v*` 格式的标签时，GitHub 会自动创建一个 Release
+- Release 使用 GitHub 自动生成的发布说明
+- 也支持在 GitHub Actions 页面手动触发
+
+发布一个新版本的步骤：
+
+```bash
+git checkout main
+git pull --rebase origin main
+git add .
+git commit -m "Prepare release v0.1.0"
+git push origin main
+
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+推送标签后，GitHub 会自动生成对应版本的 Release。
+
+## 首个版本建议
+
+建议将当前仓库的首个公开版本标记为 `v0.1.0`，语义上表示：
+
+- 已完成基础后端与前端骨架
+- 已具备文献处理主链路
+- 已补齐前端界面重设计与关键页面测试
+- 已完成 GitHub 仓库初始化与发布流程接入
+
+## 后续可继续完善
+
+- 增加 CI 工作流，自动跑前端构建和关键后端测试
+- 增加 `CONTRIBUTING.md`，规范分支、提交和 review 方式
+- 增加 `SECURITY.md` 与 issue / PR 模板
